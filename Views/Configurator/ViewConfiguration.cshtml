@@ -1,0 +1,46 @@
+﻿@model ComputerConfigurator.Models.Configuration
+
+@{
+    ViewData["Title"] = "Перегляд конфігурації";
+}
+
+<h1>Ваша конфігурація</h1>
+
+@if (ViewBag.Errors != null && ViewBag.Errors.Count > 0)
+{
+    <div class="alert alert-danger">
+        <h4>⚠️ Проблеми сумісності:</h4>
+        <ul>
+            @foreach (var error in ViewBag.Errors)
+            {
+                <li>@error</li>
+            }
+        </ul>
+    </div>
+}
+else
+{
+    <div class="alert alert-success">
+        <h4>✅ Конфігурація сумісна!</h4>
+    </div>
+}
+
+<table class="table table-bordered">
+    <thead>
+        <tr><th>Компонент</th><th>Назва</th><th>Ціна</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><strong>Процесор</strong></td><td>@(Model.CPU?.Name ?? "Не вибрано")</td><td>@(Model.CPU?.Price ?? 0) грн</td></tr>
+        <tr><td><strong>Материнська плата</strong></td><td>@(Model.Motherboard?.Name ?? "Не вибрано")</td><td>@(Model.Motherboard?.Price ?? 0) грн</td></tr>
+        <tr><td><strong>Відеокарта</strong></td><td>@(Model.GPU?.Name ?? "Не вибрано")</td><td>@(Model.GPU?.Price ?? 0) грн</td></tr>
+        <tr><td><strong>Оперативна пам'ять</strong></td><td>@(Model.RAM?.Name ?? "Не вибрано")</td><td>@(Model.RAM?.Price ?? 0) грн</td></tr>
+        <tr><td><strong>Накопичувач</strong></td><td>@(Model.Storage?.Name ?? "Не вибрано")</td><td>@(Model.Storage?.Price ?? 0) грн</td></tr>
+        <tr><td><strong>Блок живлення</strong></td><td>@(Model.PowerSupply?.Name ?? "Не вибрано")</td><td>@(Model.PowerSupply?.Price ?? 0) грн</td></tr>
+        <tr><td><strong>Корпус</strong></td><td>@(Model.Case?.Name ?? "Не вибрано")</td><td>@(Model.Case?.Price ?? 0) грн</td></tr>
+    </tbody>
+    <tfoot>
+        <tr class="table-active"><th>Загальна вартість</th><th></th><th>@Model.TotalPrice грн</th></tr>
+    </tfoot>
+</table>
+
+<a asp-action="Index" class="btn btn-secondary">➕ Створити нову конфігурацію</a>
